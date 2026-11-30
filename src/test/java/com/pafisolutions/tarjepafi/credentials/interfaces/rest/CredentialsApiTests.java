@@ -317,6 +317,49 @@ class CredentialsApiTests {
         .andExpect(jsonPath("$.code").value("VALIDATION_FAILED"));
   }
 
+  @Test
+  void permissions_effectOutsideTheEnum_is400ValidationWithTheField() throws Exception {
+    mvc.perform(as(admin, put("/api/v1/credentials/cred-001/permissions/sp-a301")).content("{\"effect\":\"MAYBE\"}"))
+        .andExpect(status().isBadRequest())
+        .andExpect(jsonPath("$.code").value("VALIDATION_FAILED"))
+        .andExpect(jsonPath("$.fields[0].field").value("effect"));
+    mvc.perform(as(admin, get("/api/v1/credentials").param("status", "STOLEN")))
+        .andExpect(status().isBadRequest())
+        .andExpect(jsonPath("$.code").value("VALIDATION_FAILED"))
+        .andExpect(jsonPath("$.fields[0].field").value("status"));
+  }
+
+  // ---------- The caller's own card ----------
+
+  @Test
+  void myCard_asTeacher_returnsOwnCardWithoutActions() throws Exception {
+    mvc.perform(as(teacher, get("/api/v1/auth/me/credential")))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.id").value("cred-041"))
+        .andExpect(jsonPath("$.status").value("ACTIVE"))
+        .andExpect(jsonPath("$.holder.code").value("D0001"))
+        .andExpect(jsonPath("$.availableActions", hasSize(0)));
+  }
+
+  @Test
+  void myCard_blockedCard_isStillShownToItsOwner() throws Exception {
+    mvc.perform(as(admin, post("/api/v1/credentials/cred-041/block")).content("{\"note\":\"Prueba\"}"))
+        .andExpect(status().isOk());
+
+    mvc.perform(as(teacher, get("/api/v1/auth/me/credential")))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.id").value("cred-041"))
+        .andExpect(jsonPath("$.status").value("BLOCKED"));
+  }
+
+  @Test
+  void myCard_accountWithoutHolderOrNoToken_isRefused() throws Exception {
+    mvc.perform(as(admin, get("/api/v1/auth/me/credential")))
+        .andExpect(status().isNotFound())
+        .andExpect(jsonPath("$.code").value("CREDENTIAL_NOT_FOUND"));
+    mvc.perform(get("/api/v1/auth/me/credential")).andExpect(status().isUnauthorized());
+  }
+
   // ---------- US15: enrollment verification ----------
 
   @Test

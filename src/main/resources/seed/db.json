@@ -2899,6 +2899,396 @@
       "decision": "GRANTED",
       "denialReason": "NONE",
       "attemptedAt": "2026-10-07T09:42:40"
+    },
+    {
+      "id": "acc-shift-001",
+      "tapEventId": "evt-01259",
+      "cardUid": "04:C2:78:6B:4D",
+      "credentialId": "cred-046",
+      "cardHolderId": "ch-t0002",
+      "spaceId": "sp-ent-01",
+      "readerId": "RDR-T-001",
+      "accessType": "CAMPUS_ENTRY",
+      "decision": "GRANTED",
+      "denialReason": "NONE",
+      "attemptedAt": "2026-10-05T06:54:51"
+    },
+    {
+      "id": "acc-shift-002",
+      "tapEventId": "evt-01311",
+      "cardUid": "04:10:72:2E:6C",
+      "credentialId": "cred-050",
+      "cardHolderId": "ch-t0006",
+      "spaceId": "sp-ent-01",
+      "readerId": "RDR-T-001",
+      "accessType": "CAMPUS_ENTRY",
+      "decision": "GRANTED",
+      "denialReason": "NONE",
+      "attemptedAt": "2026-10-05T06:58:17"
+    },
+    {
+      "id": "acc-shift-003",
+      "tapEventId": "evt-01275",
+      "cardUid": "04:9A:99:41:AC",
+      "credentialId": "cred-047",
+      "cardHolderId": "ch-t0003",
+      "spaceId": "sp-ent-01",
+      "readerId": "RDR-T-001",
+      "accessType": "CAMPUS_ENTRY",
+      "decision": "GRANTED",
+      "denialReason": "NONE",
+      "attemptedAt": "2026-10-05T06:59:57"
+    },
+    {
+      "id": "acc-shift-004",
+      "tapEventId": "evt-01327",
+      "cardUid": "04:54:03:4C:EF",
+      "credentialId": "cred-051",
+      "cardHolderId": "ch-t0007",
+      "spaceId": "sp-ent-01",
+      "readerId": "RDR-T-001",
+      "accessType": "CAMPUS_ENTRY",
+      "decision": "GRANTED",
+      "denialReason": "NONE",
+      "attemptedAt": "2026-10-05T07:02:49"
+    },
+    {
+      "id": "acc-shift-005",
+      "tapEventId": "evt-01243",
+      "cardUid": "04:F7:D9:2D:73",
+      "credentialId": "cred-045",
+      "cardHolderId": "ch-t0001",
+      "spaceId": "sp-ent-01",
+      "readerId": "RDR-T-001",
+      "accessType": "CAMPUS_ENTRY",
+      "decision": "GRANTED",
+      "denialReason": "NONE",
+      "attemptedAt": "2026-10-05T07:06:40"
+    },
+    {
+      "id": "acc-shift-006",
+      "tapEventId": "evt-01295",
+      "cardUid": "04:22:55:25:C6",
+      "credentialId": "cred-049",
+      "cardHolderId": "ch-t0005",
+      "spaceId": "sp-ent-01",
+      "readerId": "RDR-T-001",
+      "accessType": "CAMPUS_ENTRY",
+      "decision": "GRANTED",
+      "denialReason": "NONE",
+      "attemptedAt": "2026-10-05T07:09:03"
+    },
+    {
+      "id": "acc-shift-007",
+      "tapEventId": "evt-01262",
+      "cardUid": "04:C2:78:6B:4D",
+      "credentialId": "cred-046",
+      "cardHolderId": "ch-t0002",
+      "spaceId": "sp-sal-01",
+      "readerId": "RDR-T-003",
+      "accessType": "CAMPUS_EXIT",
+      "decision": "GRANTED",
+      "denialReason": "NONE",
+      "attemptedAt": "2026-10-05T15:01:24"
+    },
+    {
+      "id": "acc-shift-008",
+      "tapEventId": "evt-01278",
+      "cardUid": "04:9A:99:41:AC",
+      "credentialId": "cred-047",
+      "cardHolderId": "ch-t0003",
+      "spaceId": "sp-sal-01",
+      "readerId": "RDR-T-003",
+      "accessType": "CAMPUS_EXIT",
+      "decision": "GRANTED",
+      "denialReason": "NONE",
+      "attemptedAt": "2026-10-05T15:03:48"
+    },
+    {
+      "id": "acc-shift-009",
+      "tapEventId": "evt-01330",
+      "cardUid": "04:54:03:4C:EF",
+      "credentialId": "cred-051",
+      "cardHolderId": "ch-t0007",
+      "spaceId": "sp-sal-01",
+      "readerId": "RDR-T-003",
+      "accessType": "CAMPUS_EXIT",
+      "decision": "GRANTED",
+      "denialReason": "NONE",
+      "attemptedAt": "2026-10-05T15:09:53"
+    },
+    {
+      "id": "acc-shift-010",
+      "tapEventId": "evt-01314",
+      "cardUid": "04:10:72:2E:6C",
+      "credentialId": "cred-050",
+      "cardHolderId": "ch-t0006",
+      "spaceId": "sp-sal-01",
+      "readerId": "RDR-T-003",
+      "accessType": "CAMPUS_EXIT",
+      "decision": "GRANTED",
+      "denialReason": "NONE",
+      "attemptedAt": "2026-10-05T15:15:31"
+    },
+    {
+      "id": "acc-shift-011",
+      "tapEventId": "evt-01298",
+      "cardUid": "04:22:55:25:C6",
+      "credentialId": "cred-049",
+      "cardHolderId": "ch-t0005",
+      "spaceId": "sp-sal-01",
+      "readerId": "RDR-T-003",
+      "accessType": "CAMPUS_EXIT",
+      "decision": "GRANTED",
+      "denialReason": "NONE",
+      "attemptedAt": "2026-10-05T15:16:29"
+    },
+    {
+      "id": "acc-shift-012",
+      "tapEventId": "evt-01246",
+      "cardUid": "04:F7:D9:2D:73",
+      "credentialId": "cred-045",
+      "cardHolderId": "ch-t0001",
+      "spaceId": "sp-sal-01",
+      "readerId": "RDR-T-003",
+      "accessType": "CAMPUS_EXIT",
+      "decision": "GRANTED",
+      "denialReason": "NONE",
+      "attemptedAt": "2026-10-05T15:19:10"
+    },
+    {
+      "id": "acc-shift-013",
+      "tapEventId": "evt-01281",
+      "cardUid": "04:9A:99:41:AC",
+      "credentialId": "cred-047",
+      "cardHolderId": "ch-t0003",
+      "spaceId": "sp-ent-01",
+      "readerId": "RDR-T-001",
+      "accessType": "CAMPUS_ENTRY",
+      "decision": "GRANTED",
+      "denialReason": "NONE",
+      "attemptedAt": "2026-10-06T07:01:48"
+    },
+    {
+      "id": "acc-shift-014",
+      "tapEventId": "evt-01249",
+      "cardUid": "04:F7:D9:2D:73",
+      "credentialId": "cred-045",
+      "cardHolderId": "ch-t0001",
+      "spaceId": "sp-ent-01",
+      "readerId": "RDR-T-001",
+      "accessType": "CAMPUS_ENTRY",
+      "decision": "GRANTED",
+      "denialReason": "NONE",
+      "attemptedAt": "2026-10-06T07:03:54"
+    },
+    {
+      "id": "acc-shift-015",
+      "tapEventId": "evt-01333",
+      "cardUid": "04:54:03:4C:EF",
+      "credentialId": "cred-051",
+      "cardHolderId": "ch-t0007",
+      "spaceId": "sp-ent-01",
+      "readerId": "RDR-T-001",
+      "accessType": "CAMPUS_ENTRY",
+      "decision": "GRANTED",
+      "denialReason": "NONE",
+      "attemptedAt": "2026-10-06T07:03:55"
+    },
+    {
+      "id": "acc-shift-016",
+      "tapEventId": "evt-01317",
+      "cardUid": "04:10:72:2E:6C",
+      "credentialId": "cred-050",
+      "cardHolderId": "ch-t0006",
+      "spaceId": "sp-ent-01",
+      "readerId": "RDR-T-001",
+      "accessType": "CAMPUS_ENTRY",
+      "decision": "GRANTED",
+      "denialReason": "NONE",
+      "attemptedAt": "2026-10-06T07:08:13"
+    },
+    {
+      "id": "acc-shift-017",
+      "tapEventId": "evt-01301",
+      "cardUid": "04:22:55:25:C6",
+      "credentialId": "cred-049",
+      "cardHolderId": "ch-t0005",
+      "spaceId": "sp-ent-01",
+      "readerId": "RDR-T-001",
+      "accessType": "CAMPUS_ENTRY",
+      "decision": "GRANTED",
+      "denialReason": "NONE",
+      "attemptedAt": "2026-10-06T07:08:41"
+    },
+    {
+      "id": "acc-shift-018",
+      "tapEventId": "evt-01265",
+      "cardUid": "04:C2:78:6B:4D",
+      "credentialId": "cred-046",
+      "cardHolderId": "ch-t0002",
+      "spaceId": "sp-ent-01",
+      "readerId": "RDR-T-001",
+      "accessType": "CAMPUS_ENTRY",
+      "decision": "GRANTED",
+      "denialReason": "NONE",
+      "attemptedAt": "2026-10-06T07:09:28"
+    },
+    {
+      "id": "acc-shift-019",
+      "tapEventId": "evt-01304",
+      "cardUid": "04:22:55:25:C6",
+      "credentialId": "cred-049",
+      "cardHolderId": "ch-t0005",
+      "spaceId": "sp-sal-01",
+      "readerId": "RDR-T-003",
+      "accessType": "CAMPUS_EXIT",
+      "decision": "GRANTED",
+      "denialReason": "NONE",
+      "attemptedAt": "2026-10-06T15:04:24"
+    },
+    {
+      "id": "acc-shift-020",
+      "tapEventId": "evt-01284",
+      "cardUid": "04:9A:99:41:AC",
+      "credentialId": "cred-047",
+      "cardHolderId": "ch-t0003",
+      "spaceId": "sp-sal-01",
+      "readerId": "RDR-T-003",
+      "accessType": "CAMPUS_EXIT",
+      "decision": "GRANTED",
+      "denialReason": "NONE",
+      "attemptedAt": "2026-10-06T15:04:42"
+    },
+    {
+      "id": "acc-shift-021",
+      "tapEventId": "evt-01320",
+      "cardUid": "04:10:72:2E:6C",
+      "credentialId": "cred-050",
+      "cardHolderId": "ch-t0006",
+      "spaceId": "sp-sal-01",
+      "readerId": "RDR-T-003",
+      "accessType": "CAMPUS_EXIT",
+      "decision": "GRANTED",
+      "denialReason": "NONE",
+      "attemptedAt": "2026-10-06T15:08:29"
+    },
+    {
+      "id": "acc-shift-022",
+      "tapEventId": "evt-01252",
+      "cardUid": "04:F7:D9:2D:73",
+      "credentialId": "cred-045",
+      "cardHolderId": "ch-t0001",
+      "spaceId": "sp-sal-01",
+      "readerId": "RDR-T-003",
+      "accessType": "CAMPUS_EXIT",
+      "decision": "GRANTED",
+      "denialReason": "NONE",
+      "attemptedAt": "2026-10-06T15:09:19"
+    },
+    {
+      "id": "acc-shift-023",
+      "tapEventId": "evt-01268",
+      "cardUid": "04:C2:78:6B:4D",
+      "credentialId": "cred-046",
+      "cardHolderId": "ch-t0002",
+      "spaceId": "sp-sal-01",
+      "readerId": "RDR-T-003",
+      "accessType": "CAMPUS_EXIT",
+      "decision": "GRANTED",
+      "denialReason": "NONE",
+      "attemptedAt": "2026-10-06T15:09:47"
+    },
+    {
+      "id": "acc-shift-024",
+      "tapEventId": "evt-01336",
+      "cardUid": "04:54:03:4C:EF",
+      "credentialId": "cred-051",
+      "cardHolderId": "ch-t0007",
+      "spaceId": "sp-sal-01",
+      "readerId": "RDR-T-003",
+      "accessType": "CAMPUS_EXIT",
+      "decision": "GRANTED",
+      "denialReason": "NONE",
+      "attemptedAt": "2026-10-06T15:19:59"
+    },
+    {
+      "id": "acc-shift-025",
+      "tapEventId": "evt-01323",
+      "cardUid": "04:10:72:2E:6C",
+      "credentialId": "cred-050",
+      "cardHolderId": "ch-t0006",
+      "spaceId": "sp-ent-01",
+      "readerId": "RDR-T-001",
+      "accessType": "CAMPUS_ENTRY",
+      "decision": "GRANTED",
+      "denialReason": "NONE",
+      "attemptedAt": "2026-10-07T06:54:59"
+    },
+    {
+      "id": "acc-shift-026",
+      "tapEventId": "evt-01339",
+      "cardUid": "04:54:03:4C:EF",
+      "credentialId": "cred-051",
+      "cardHolderId": "ch-t0007",
+      "spaceId": "sp-ent-01",
+      "readerId": "RDR-T-001",
+      "accessType": "CAMPUS_ENTRY",
+      "decision": "GRANTED",
+      "denialReason": "NONE",
+      "attemptedAt": "2026-10-07T06:56:30"
+    },
+    {
+      "id": "acc-shift-027",
+      "tapEventId": "evt-01255",
+      "cardUid": "04:F7:D9:2D:73",
+      "credentialId": "cred-045",
+      "cardHolderId": "ch-t0001",
+      "spaceId": "sp-ent-01",
+      "readerId": "RDR-T-001",
+      "accessType": "CAMPUS_ENTRY",
+      "decision": "GRANTED",
+      "denialReason": "NONE",
+      "attemptedAt": "2026-10-07T06:56:33"
+    },
+    {
+      "id": "acc-shift-028",
+      "tapEventId": "evt-01271",
+      "cardUid": "04:C2:78:6B:4D",
+      "credentialId": "cred-046",
+      "cardHolderId": "ch-t0002",
+      "spaceId": "sp-ent-01",
+      "readerId": "RDR-T-001",
+      "accessType": "CAMPUS_ENTRY",
+      "decision": "GRANTED",
+      "denialReason": "NONE",
+      "attemptedAt": "2026-10-07T06:56:44"
+    },
+    {
+      "id": "acc-shift-029",
+      "tapEventId": "evt-01287",
+      "cardUid": "04:9A:99:41:AC",
+      "credentialId": "cred-047",
+      "cardHolderId": "ch-t0003",
+      "spaceId": "sp-ent-01",
+      "readerId": "RDR-T-001",
+      "accessType": "CAMPUS_ENTRY",
+      "decision": "GRANTED",
+      "denialReason": "NONE",
+      "attemptedAt": "2026-10-07T07:03:58"
+    },
+    {
+      "id": "acc-shift-030",
+      "tapEventId": "evt-01307",
+      "cardUid": "04:22:55:25:C6",
+      "credentialId": "cred-049",
+      "cardHolderId": "ch-t0005",
+      "spaceId": "sp-ent-01",
+      "readerId": "RDR-T-001",
+      "accessType": "CAMPUS_ENTRY",
+      "decision": "GRANTED",
+      "denialReason": "NONE",
+      "attemptedAt": "2026-10-07T07:04:05"
     }
   ],
   "workShifts": [
@@ -17297,6 +17687,456 @@
         "incidentType": "DEVICE_OFFLINE",
         "incidentId": "inc-mwd5x0145ea2440b"
       }
+    },
+    {
+      "id": "dr-shift-001",
+      "eventId": "evt-01259",
+      "sourceContext": "SPACE_AND_FACILITY",
+      "dataType": "ACCESS",
+      "subjectId": "acc-shift-001",
+      "occurredAt": "2026-10-05T06:54:51",
+      "recordedAt": "2026-10-05T06:54:51",
+      "payload": {
+        "decision": "GRANTED",
+        "denialReason": "NONE",
+        "accessType": "CAMPUS_ENTRY",
+        "spaceId": "sp-ent-01"
+      }
+    },
+    {
+      "id": "dr-shift-002",
+      "eventId": "evt-01311",
+      "sourceContext": "SPACE_AND_FACILITY",
+      "dataType": "ACCESS",
+      "subjectId": "acc-shift-002",
+      "occurredAt": "2026-10-05T06:58:17",
+      "recordedAt": "2026-10-05T06:58:17",
+      "payload": {
+        "decision": "GRANTED",
+        "denialReason": "NONE",
+        "accessType": "CAMPUS_ENTRY",
+        "spaceId": "sp-ent-01"
+      }
+    },
+    {
+      "id": "dr-shift-003",
+      "eventId": "evt-01275",
+      "sourceContext": "SPACE_AND_FACILITY",
+      "dataType": "ACCESS",
+      "subjectId": "acc-shift-003",
+      "occurredAt": "2026-10-05T06:59:57",
+      "recordedAt": "2026-10-05T06:59:57",
+      "payload": {
+        "decision": "GRANTED",
+        "denialReason": "NONE",
+        "accessType": "CAMPUS_ENTRY",
+        "spaceId": "sp-ent-01"
+      }
+    },
+    {
+      "id": "dr-shift-004",
+      "eventId": "evt-01327",
+      "sourceContext": "SPACE_AND_FACILITY",
+      "dataType": "ACCESS",
+      "subjectId": "acc-shift-004",
+      "occurredAt": "2026-10-05T07:02:49",
+      "recordedAt": "2026-10-05T07:02:49",
+      "payload": {
+        "decision": "GRANTED",
+        "denialReason": "NONE",
+        "accessType": "CAMPUS_ENTRY",
+        "spaceId": "sp-ent-01"
+      }
+    },
+    {
+      "id": "dr-shift-005",
+      "eventId": "evt-01243",
+      "sourceContext": "SPACE_AND_FACILITY",
+      "dataType": "ACCESS",
+      "subjectId": "acc-shift-005",
+      "occurredAt": "2026-10-05T07:06:40",
+      "recordedAt": "2026-10-05T07:06:40",
+      "payload": {
+        "decision": "GRANTED",
+        "denialReason": "NONE",
+        "accessType": "CAMPUS_ENTRY",
+        "spaceId": "sp-ent-01"
+      }
+    },
+    {
+      "id": "dr-shift-006",
+      "eventId": "evt-01295",
+      "sourceContext": "SPACE_AND_FACILITY",
+      "dataType": "ACCESS",
+      "subjectId": "acc-shift-006",
+      "occurredAt": "2026-10-05T07:09:03",
+      "recordedAt": "2026-10-05T07:09:03",
+      "payload": {
+        "decision": "GRANTED",
+        "denialReason": "NONE",
+        "accessType": "CAMPUS_ENTRY",
+        "spaceId": "sp-ent-01"
+      }
+    },
+    {
+      "id": "dr-shift-007",
+      "eventId": "evt-01262",
+      "sourceContext": "SPACE_AND_FACILITY",
+      "dataType": "ACCESS",
+      "subjectId": "acc-shift-007",
+      "occurredAt": "2026-10-05T15:01:24",
+      "recordedAt": "2026-10-05T15:01:24",
+      "payload": {
+        "decision": "GRANTED",
+        "denialReason": "NONE",
+        "accessType": "CAMPUS_EXIT",
+        "spaceId": "sp-sal-01"
+      }
+    },
+    {
+      "id": "dr-shift-008",
+      "eventId": "evt-01278",
+      "sourceContext": "SPACE_AND_FACILITY",
+      "dataType": "ACCESS",
+      "subjectId": "acc-shift-008",
+      "occurredAt": "2026-10-05T15:03:48",
+      "recordedAt": "2026-10-05T15:03:48",
+      "payload": {
+        "decision": "GRANTED",
+        "denialReason": "NONE",
+        "accessType": "CAMPUS_EXIT",
+        "spaceId": "sp-sal-01"
+      }
+    },
+    {
+      "id": "dr-shift-009",
+      "eventId": "evt-01330",
+      "sourceContext": "SPACE_AND_FACILITY",
+      "dataType": "ACCESS",
+      "subjectId": "acc-shift-009",
+      "occurredAt": "2026-10-05T15:09:53",
+      "recordedAt": "2026-10-05T15:09:53",
+      "payload": {
+        "decision": "GRANTED",
+        "denialReason": "NONE",
+        "accessType": "CAMPUS_EXIT",
+        "spaceId": "sp-sal-01"
+      }
+    },
+    {
+      "id": "dr-shift-010",
+      "eventId": "evt-01314",
+      "sourceContext": "SPACE_AND_FACILITY",
+      "dataType": "ACCESS",
+      "subjectId": "acc-shift-010",
+      "occurredAt": "2026-10-05T15:15:31",
+      "recordedAt": "2026-10-05T15:15:31",
+      "payload": {
+        "decision": "GRANTED",
+        "denialReason": "NONE",
+        "accessType": "CAMPUS_EXIT",
+        "spaceId": "sp-sal-01"
+      }
+    },
+    {
+      "id": "dr-shift-011",
+      "eventId": "evt-01298",
+      "sourceContext": "SPACE_AND_FACILITY",
+      "dataType": "ACCESS",
+      "subjectId": "acc-shift-011",
+      "occurredAt": "2026-10-05T15:16:29",
+      "recordedAt": "2026-10-05T15:16:29",
+      "payload": {
+        "decision": "GRANTED",
+        "denialReason": "NONE",
+        "accessType": "CAMPUS_EXIT",
+        "spaceId": "sp-sal-01"
+      }
+    },
+    {
+      "id": "dr-shift-012",
+      "eventId": "evt-01246",
+      "sourceContext": "SPACE_AND_FACILITY",
+      "dataType": "ACCESS",
+      "subjectId": "acc-shift-012",
+      "occurredAt": "2026-10-05T15:19:10",
+      "recordedAt": "2026-10-05T15:19:10",
+      "payload": {
+        "decision": "GRANTED",
+        "denialReason": "NONE",
+        "accessType": "CAMPUS_EXIT",
+        "spaceId": "sp-sal-01"
+      }
+    },
+    {
+      "id": "dr-shift-013",
+      "eventId": "evt-01281",
+      "sourceContext": "SPACE_AND_FACILITY",
+      "dataType": "ACCESS",
+      "subjectId": "acc-shift-013",
+      "occurredAt": "2026-10-06T07:01:48",
+      "recordedAt": "2026-10-06T07:01:48",
+      "payload": {
+        "decision": "GRANTED",
+        "denialReason": "NONE",
+        "accessType": "CAMPUS_ENTRY",
+        "spaceId": "sp-ent-01"
+      }
+    },
+    {
+      "id": "dr-shift-014",
+      "eventId": "evt-01249",
+      "sourceContext": "SPACE_AND_FACILITY",
+      "dataType": "ACCESS",
+      "subjectId": "acc-shift-014",
+      "occurredAt": "2026-10-06T07:03:54",
+      "recordedAt": "2026-10-06T07:03:54",
+      "payload": {
+        "decision": "GRANTED",
+        "denialReason": "NONE",
+        "accessType": "CAMPUS_ENTRY",
+        "spaceId": "sp-ent-01"
+      }
+    },
+    {
+      "id": "dr-shift-015",
+      "eventId": "evt-01333",
+      "sourceContext": "SPACE_AND_FACILITY",
+      "dataType": "ACCESS",
+      "subjectId": "acc-shift-015",
+      "occurredAt": "2026-10-06T07:03:55",
+      "recordedAt": "2026-10-06T07:03:55",
+      "payload": {
+        "decision": "GRANTED",
+        "denialReason": "NONE",
+        "accessType": "CAMPUS_ENTRY",
+        "spaceId": "sp-ent-01"
+      }
+    },
+    {
+      "id": "dr-shift-016",
+      "eventId": "evt-01317",
+      "sourceContext": "SPACE_AND_FACILITY",
+      "dataType": "ACCESS",
+      "subjectId": "acc-shift-016",
+      "occurredAt": "2026-10-06T07:08:13",
+      "recordedAt": "2026-10-06T07:08:13",
+      "payload": {
+        "decision": "GRANTED",
+        "denialReason": "NONE",
+        "accessType": "CAMPUS_ENTRY",
+        "spaceId": "sp-ent-01"
+      }
+    },
+    {
+      "id": "dr-shift-017",
+      "eventId": "evt-01301",
+      "sourceContext": "SPACE_AND_FACILITY",
+      "dataType": "ACCESS",
+      "subjectId": "acc-shift-017",
+      "occurredAt": "2026-10-06T07:08:41",
+      "recordedAt": "2026-10-06T07:08:41",
+      "payload": {
+        "decision": "GRANTED",
+        "denialReason": "NONE",
+        "accessType": "CAMPUS_ENTRY",
+        "spaceId": "sp-ent-01"
+      }
+    },
+    {
+      "id": "dr-shift-018",
+      "eventId": "evt-01265",
+      "sourceContext": "SPACE_AND_FACILITY",
+      "dataType": "ACCESS",
+      "subjectId": "acc-shift-018",
+      "occurredAt": "2026-10-06T07:09:28",
+      "recordedAt": "2026-10-06T07:09:28",
+      "payload": {
+        "decision": "GRANTED",
+        "denialReason": "NONE",
+        "accessType": "CAMPUS_ENTRY",
+        "spaceId": "sp-ent-01"
+      }
+    },
+    {
+      "id": "dr-shift-019",
+      "eventId": "evt-01304",
+      "sourceContext": "SPACE_AND_FACILITY",
+      "dataType": "ACCESS",
+      "subjectId": "acc-shift-019",
+      "occurredAt": "2026-10-06T15:04:24",
+      "recordedAt": "2026-10-06T15:04:24",
+      "payload": {
+        "decision": "GRANTED",
+        "denialReason": "NONE",
+        "accessType": "CAMPUS_EXIT",
+        "spaceId": "sp-sal-01"
+      }
+    },
+    {
+      "id": "dr-shift-020",
+      "eventId": "evt-01284",
+      "sourceContext": "SPACE_AND_FACILITY",
+      "dataType": "ACCESS",
+      "subjectId": "acc-shift-020",
+      "occurredAt": "2026-10-06T15:04:42",
+      "recordedAt": "2026-10-06T15:04:42",
+      "payload": {
+        "decision": "GRANTED",
+        "denialReason": "NONE",
+        "accessType": "CAMPUS_EXIT",
+        "spaceId": "sp-sal-01"
+      }
+    },
+    {
+      "id": "dr-shift-021",
+      "eventId": "evt-01320",
+      "sourceContext": "SPACE_AND_FACILITY",
+      "dataType": "ACCESS",
+      "subjectId": "acc-shift-021",
+      "occurredAt": "2026-10-06T15:08:29",
+      "recordedAt": "2026-10-06T15:08:29",
+      "payload": {
+        "decision": "GRANTED",
+        "denialReason": "NONE",
+        "accessType": "CAMPUS_EXIT",
+        "spaceId": "sp-sal-01"
+      }
+    },
+    {
+      "id": "dr-shift-022",
+      "eventId": "evt-01252",
+      "sourceContext": "SPACE_AND_FACILITY",
+      "dataType": "ACCESS",
+      "subjectId": "acc-shift-022",
+      "occurredAt": "2026-10-06T15:09:19",
+      "recordedAt": "2026-10-06T15:09:19",
+      "payload": {
+        "decision": "GRANTED",
+        "denialReason": "NONE",
+        "accessType": "CAMPUS_EXIT",
+        "spaceId": "sp-sal-01"
+      }
+    },
+    {
+      "id": "dr-shift-023",
+      "eventId": "evt-01268",
+      "sourceContext": "SPACE_AND_FACILITY",
+      "dataType": "ACCESS",
+      "subjectId": "acc-shift-023",
+      "occurredAt": "2026-10-06T15:09:47",
+      "recordedAt": "2026-10-06T15:09:47",
+      "payload": {
+        "decision": "GRANTED",
+        "denialReason": "NONE",
+        "accessType": "CAMPUS_EXIT",
+        "spaceId": "sp-sal-01"
+      }
+    },
+    {
+      "id": "dr-shift-024",
+      "eventId": "evt-01336",
+      "sourceContext": "SPACE_AND_FACILITY",
+      "dataType": "ACCESS",
+      "subjectId": "acc-shift-024",
+      "occurredAt": "2026-10-06T15:19:59",
+      "recordedAt": "2026-10-06T15:19:59",
+      "payload": {
+        "decision": "GRANTED",
+        "denialReason": "NONE",
+        "accessType": "CAMPUS_EXIT",
+        "spaceId": "sp-sal-01"
+      }
+    },
+    {
+      "id": "dr-shift-025",
+      "eventId": "evt-01323",
+      "sourceContext": "SPACE_AND_FACILITY",
+      "dataType": "ACCESS",
+      "subjectId": "acc-shift-025",
+      "occurredAt": "2026-10-07T06:54:59",
+      "recordedAt": "2026-10-07T06:54:59",
+      "payload": {
+        "decision": "GRANTED",
+        "denialReason": "NONE",
+        "accessType": "CAMPUS_ENTRY",
+        "spaceId": "sp-ent-01"
+      }
+    },
+    {
+      "id": "dr-shift-026",
+      "eventId": "evt-01339",
+      "sourceContext": "SPACE_AND_FACILITY",
+      "dataType": "ACCESS",
+      "subjectId": "acc-shift-026",
+      "occurredAt": "2026-10-07T06:56:30",
+      "recordedAt": "2026-10-07T06:56:30",
+      "payload": {
+        "decision": "GRANTED",
+        "denialReason": "NONE",
+        "accessType": "CAMPUS_ENTRY",
+        "spaceId": "sp-ent-01"
+      }
+    },
+    {
+      "id": "dr-shift-027",
+      "eventId": "evt-01255",
+      "sourceContext": "SPACE_AND_FACILITY",
+      "dataType": "ACCESS",
+      "subjectId": "acc-shift-027",
+      "occurredAt": "2026-10-07T06:56:33",
+      "recordedAt": "2026-10-07T06:56:33",
+      "payload": {
+        "decision": "GRANTED",
+        "denialReason": "NONE",
+        "accessType": "CAMPUS_ENTRY",
+        "spaceId": "sp-ent-01"
+      }
+    },
+    {
+      "id": "dr-shift-028",
+      "eventId": "evt-01271",
+      "sourceContext": "SPACE_AND_FACILITY",
+      "dataType": "ACCESS",
+      "subjectId": "acc-shift-028",
+      "occurredAt": "2026-10-07T06:56:44",
+      "recordedAt": "2026-10-07T06:56:44",
+      "payload": {
+        "decision": "GRANTED",
+        "denialReason": "NONE",
+        "accessType": "CAMPUS_ENTRY",
+        "spaceId": "sp-ent-01"
+      }
+    },
+    {
+      "id": "dr-shift-029",
+      "eventId": "evt-01287",
+      "sourceContext": "SPACE_AND_FACILITY",
+      "dataType": "ACCESS",
+      "subjectId": "acc-shift-029",
+      "occurredAt": "2026-10-07T07:03:58",
+      "recordedAt": "2026-10-07T07:03:58",
+      "payload": {
+        "decision": "GRANTED",
+        "denialReason": "NONE",
+        "accessType": "CAMPUS_ENTRY",
+        "spaceId": "sp-ent-01"
+      }
+    },
+    {
+      "id": "dr-shift-030",
+      "eventId": "evt-01307",
+      "sourceContext": "SPACE_AND_FACILITY",
+      "dataType": "ACCESS",
+      "subjectId": "acc-shift-030",
+      "occurredAt": "2026-10-07T07:04:05",
+      "recordedAt": "2026-10-07T07:04:05",
+      "payload": {
+        "decision": "GRANTED",
+        "denialReason": "NONE",
+        "accessType": "CAMPUS_ENTRY",
+        "spaceId": "sp-ent-01"
+      }
     }
   ],
   "reports": [
@@ -17324,10 +18164,10 @@
       "periodEnd": "2026-10-06T23:59:59",
       "status": "GENERATED",
       "generatedAt": "2026-10-07T07:30:00",
-      "totalRecords": 367,
+      "totalRecords": 391,
       "summary": {
         "attendanceRate": 78.7,
-        "accessGranted": 71,
+        "accessGranted": 95,
         "accessDenied": 10,
         "peakHour": "09:00",
         "readersWithIncidents": 4
@@ -17341,10 +18181,10 @@
       "periodEnd": "2026-10-31T23:59:59",
       "status": "GENERATED",
       "generatedAt": "2026-10-07T08:00:00",
-      "totalRecords": 439,
+      "totalRecords": 469,
       "summary": {
         "attendanceRate": 80.9,
-        "accessGranted": 88,
+        "accessGranted": 118,
         "accessDenied": 14,
         "peakHour": "07:00",
         "readersWithIncidents": 5

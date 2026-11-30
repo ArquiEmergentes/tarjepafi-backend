@@ -9,7 +9,7 @@ route was meant to be stricter.
 | Routes | Anonymous | Student | Staff | Teacher | Admin |
 |---|---|---|---|---|---|
 | `POST /auth/sign-in`, Swagger UI, `/v3/api-docs`, `/actuator/health` | yes | yes | yes | yes | yes |
-| `GET /auth/me`, `GET /simulation/clock`, reads of spaces and catalogues (`GET /spaces`, `/courses`, `/class-schedules`, `/enrollments`, ...) | no (401) | yes | yes | yes | yes |
+| `GET /auth/me`, `GET /auth/me/credential`, `GET /simulation/clock`, reads of spaces and catalogues (`GET /spaces`, `/courses`, `/class-schedules`, `/enrollments`, ...) | no (401) | yes | yes | yes | yes |
 | `PUT /simulation/clock` (demo profile only) | no | 403 | 403 | 403 | yes |
 | `/credentials/**`, `/card-holders/**` | no | 403 | 403 | 403 | yes |
 | `/iot/**` (readers, incidents, tap events, simulated taps) | no | 403 | 403 | 403 | yes |

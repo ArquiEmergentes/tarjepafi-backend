@@ -44,6 +44,7 @@ public class DeviceEventHandler {
   private final CardHolderDirectoryPort directory;
   private final CampusClock clock;
   private final ApplicationEventPublisher events;
+  private final DeviceContacts contacts;
 
   public DeviceEventHandler(
       ReaderRepository readers,
@@ -52,7 +53,8 @@ public class DeviceEventHandler {
       IncidentService incidents,
       CardHolderDirectoryPort directory,
       CampusClock clock,
-      ApplicationEventPublisher events) {
+      ApplicationEventPublisher events,
+      DeviceContacts contacts) {
     this.readers = readers;
     this.taps = taps;
     this.telemetry = telemetry;
@@ -60,6 +62,7 @@ public class DeviceEventHandler {
     this.directory = directory;
     this.clock = clock;
     this.events = events;
+    this.contacts = contacts;
   }
 
   /**
@@ -140,6 +143,7 @@ public class DeviceEventHandler {
     }
     Reader reader = found.get();
     ReaderStatus before = reader.getStatus();
+    contacts.record(reader.getId());
     reader.heartbeat(message.capturedAt());
     reader.applySignal(TelemetrySample.isWeak(message.signalStrength()));
     telemetry.save(
@@ -163,6 +167,7 @@ public class DeviceEventHandler {
     }
     Reader reader = found.get();
     ReaderStatus before = reader.getStatus();
+    contacts.record(reader.getId());
     reader.heartbeat(message.sentAt());
     afterContact(reader, before);
   }

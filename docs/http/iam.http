@@ -64,3 +64,7 @@ OPTIONS {{host}}/api/v1/auth/sign-in
 Origin: {{origin}}
 Access-Control-Request-Method: POST
 Access-Control-Request-Headers: content-type,authorization
+
+### 12. My card (expect 200 with the teacher's card and empty availableActions; 404 for the administrator)
+GET {{host}}/api/v1/auth/me/credential
+Authorization: Bearer {{token}}

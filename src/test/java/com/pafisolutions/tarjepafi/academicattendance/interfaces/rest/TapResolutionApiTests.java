@@ -9,6 +9,8 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import com.pafisolutions.tarjepafi.iotmonitoring.application.ConnectivityMonitor;
+import java.time.LocalDateTime;
 import java.util.concurrent.Callable;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.MethodOrderer;
@@ -68,6 +70,7 @@ class TapResolutionApiTests {
 
   @Autowired WebApplicationContext context;
   @Autowired ObjectMapper mapper;
+  @Autowired ConnectivityMonitor monitor;
 
   MockMvc mvc;
   String admin;
@@ -344,6 +347,31 @@ class TapResolutionApiTests {
         .isNotEmpty();
   }
 
+  @Test
+  @Order(7)
+  void workShifts_filteredByDate_returnsTheShiftsOfThatDay() throws Exception {
+    JsonNode ofTheDay = getJson("/api/v1/work-shifts?date=2026-10-06", admin);
+    assertThat(ofTheDay).hasSize(6);
+    assertThat(ofTheDay.findValuesAsString("date")).containsOnly("2026-10-06");
+    assertThat(getJson("/api/v1/work-shifts?cardHolderId=ch-t0001&status=CLOSED&date=2026-10-05", admin)).hasSize(1);
+    assertThat(getJson("/api/v1/work-shifts?date=2026-09-01", admin)).isEmpty();
+  }
+
+  // ---------- US19: the seeded shifts have their campus entries and exits ----------
+
+  @Test
+  @Order(8)
+  void campusPresences_ofTheSeededDays_matchTheWorkShifts() throws Exception {
+    JsonNode presences =
+        getJson(
+            "/api/v1/card-holders/ch-t0001/campus-presences?from=2026-10-05T00:00:00&to=2026-10-06T23:59:59",
+            admin);
+    assertThat(presences.path("items")).hasSize(2);
+    assertThat(presences.path("items").get(0).path("entryAt").asString()).isEqualTo("2026-10-05T07:06:40");
+    assertThat(presences.path("items").get(0).path("exitAt").asString()).isEqualTo("2026-10-05T15:19:10");
+    assertThat(presences.path("totalMinutes").asInt()).isEqualTo(492 + 485);
+  }
+
   // ---------- TS18: registering spaces ----------
 
   @Test
@@ -366,6 +394,45 @@ class TapResolutionApiTests {
         .andExpect(status().isBadRequest())
         .andExpect(jsonPath("$.code").value("INVALID_SPACE_TYPE"));
     mvc.perform(as(post("/api/v1/spaces"), teacher).content(body)).andExpect(status().isForbidden());
+  }
+
+  // ---------- Requests that cannot be read carry a code too ----------
+
+  @Test
+  @Order(9)
+  void unreadableRequests_answerValidationFailedWithTheField() throws Exception {
+    mvc.perform(as(post("/api/v1/spaces"), admin).content("{\"code\":\"EVT-09\",\"name\":\"Sala\"}"))
+        .andExpect(status().isBadRequest())
+        .andExpect(jsonPath("$.code").value("VALIDATION_FAILED"));
+    mvc.perform(as(post("/api/v1/spaces"), admin).content("{\"capacity\":\"many\"}"))
+        .andExpect(status().isBadRequest())
+        .andExpect(jsonPath("$.code").value("VALIDATION_FAILED"))
+        .andExpect(jsonPath("$.fields[0].field").value("capacity"));
+    mvc.perform(as(post("/api/v1/spaces"), admin).content("{not json"))
+        .andExpect(status().isBadRequest())
+        .andExpect(jsonPath("$.code").value("VALIDATION_FAILED"));
+    mvc.perform(as(get("/api/v1/access-records?limit=abc"), admin))
+        .andExpect(status().isBadRequest())
+        .andExpect(jsonPath("$.code").value("VALIDATION_FAILED"))
+        .andExpect(jsonPath("$.fields[0].field").value("limit"));
+    mvc.perform(as(get("/api/v1/card-holders/ch-t0001/campus-presences?to=2026-10-07T00:00:00"), admin))
+        .andExpect(status().isBadRequest())
+        .andExpect(jsonPath("$.code").value("VALIDATION_FAILED"))
+        .andExpect(jsonPath("$.fields[0].field").value("from"));
+  }
+
+  // ---------- A clock jump does not disconnect the simulated readers ----------
+
+  @Test
+  @Order(10)
+  void movingTheClock_keepsTheConnectedReadersAndLeavesTheOfflineOnes() throws Exception {
+    moveClock("2026-10-09T18:00:00");
+    monitor.evaluate(LocalDateTime.parse("2026-10-09T18:00:30"));
+
+    JsonNode connected = getJson("/api/v1/iot/readers/RDR-A-302", admin).path("reader");
+    assertThat(connected.path("status").asString()).isEqualTo("ACTIVE");
+    assertThat(connected.path("lastSeenAt").asString()).isEqualTo("2026-10-09T18:00:00");
+    assertThat(getJson("/api/v1/iot/readers/RDR-C-107", admin).path("reader").path("status").asString()).isEqualTo("OFFLINE");
   }
 
   // ---------- Helpers ----------

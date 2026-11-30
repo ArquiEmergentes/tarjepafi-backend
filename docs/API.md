@@ -40,7 +40,7 @@ Tell the backend owner your dev and deployed origins.
 
 | Status | `code` | Meaning |
 |---|---|---|
-| 400 | `VALIDATION_FAILED` | Body is missing a field or is malformed; see `fields`. |
+| 400 | `VALIDATION_FAILED` | Body is missing a field or cannot be read, or a query parameter is missing or of the wrong type; see `fields` (empty when the JSON itself is broken). |
 | 400 | `INVALID_EMAIL` | The e-mail is not an institutional address (`@upc.edu.pe`). |
 | 401 | `INVALID_CREDENTIALS` | Unknown e-mail or wrong password (same answer on purpose). |
 | 401 | `INVALID_TOKEN` | The token is valid but its user no longer exists or is disabled. |
@@ -73,11 +73,21 @@ The password is never returned. Do not store it; store `token` and `user`.
 Returns the `user` object of the bearer token (use it to restore a session on reload). `401` if the token is not valid
 (`INVALID_TOKEN` when the user was disabled after signing in).
 
+### `GET /auth/me/credential`
+
+The card of the signed-in user, any role, as a `Credential` (see Credentials) with its `holder`: the `ACTIVE` one, or
+else the one whose status changed last. `availableActions` is always empty, since only an administrator changes cards.
+`404 CREDENTIAL_NOT_FOUND` when the account is not linked to a holder (the administrators) or the holder has no card.
+
 ### `GET /simulation/clock` and `PUT /simulation/clock` (demo only)
 
 The campus clock the rules read. `GET` returns `{ "now": "2026-10-07T09:50:00", "simulated": true }`. `PUT` with
 `{ "now": "…" }` moves it and needs the `ADMIN` role; it answers `409` when the clock follows real time. The demo
 environment runs the simulated clock, starting at `2026-10-07T09:50:00` and not ticking.
+
+A move keeps the connected readers connected: they count as seen at the new time. The exception is a reader whose
+device (Wokwi) sent heartbeats and then stopped for more than 3 heartbeat intervals of real time: it goes `OFFLINE`.
+Readers that were already `OFFLINE` stay so.
 
 ## Credentials (phase 3)
 
@@ -439,3 +449,4 @@ Request examples that run against any environment: `docs/http/iam.http`.
 - 2026-11-24 · Reservations section (phase 8): `POST /spaces/{id}/reservations`, `POST /reservations/{id}/cancel`, `GET /reservations/{id}`, `GET /reservations/active`, `GET /spaces/{id}/reservations`. Additive changes to frozen sections: space `status` can be `OCCUPIED`, `accessPolicy` can be `RESERVATION_REQUIRED`, access records have three new `denialReason` values, and the demo seed has a reader `RDR-K-003` at the cubicle. Verified on the deployed API and **frozen**: from now on only additive changes, announced here.
 - 2026-11-24 · Additive (phase 9): `POST /auth/sign-in` can answer `429 TOO_MANY_ATTEMPTS` with a `Retry-After` header after repeated failed attempts. The role matrix of every route is in `docs/ROLE_MATRIX.md` and is checked by a test; no route changed its access.
 - 2026-11-25 · Swagger UI and `/v3/api-docs` now carry an example for every field of every request and response, a `Problem` (error) response on every route and a short guide to signing in and pressing Authorize. No route or field changed.
+- 2026-11-30 · Frontend feedback. Additive: `GET /auth/me/credential`. Fixes: `GET /work-shifts?date=` answered 500; unreadable bodies and bad or missing query parameters answered `400` without `code`, now `VALIDATION_FAILED` with `fields`. Behaviour change (no shape change): moving the simulated clock no longer disconnects the readers that were connected. Demo data: the seeded work shifts now have their campus entry and exit access records, so campus presences are no longer empty, and the seeded access figures grew by 30.

@@ -41,7 +41,7 @@ The day-by-day record, with what failed and how it was fixed, is the log of `doc
 
 ## 3. Tests
 
-199 tests, 195 of them run on every build (`mvn verify`, also in CI). The integration tests use Testcontainers (real
+213 tests, 209 of them run on every build (`mvn verify`, also in CI). The integration tests use Testcontainers (real
 PostgreSQL 17 and RabbitMQ 4, and Mailpit for the e-mail) and are skipped when Docker is not running. The 4 load tests
 (`TapLoadTests`) run only on request, see `docs/PERFORMANCE.md`.
 
@@ -94,6 +94,7 @@ API with `python scripts/evidence/endpoint_inventory.py <api host>`.
 | Academic catalogues | GET | `/api/v1/courses` | List the courses ordered by code | 200 |
 | Academic catalogues | GET | `/api/v1/enrollments` | List the enrollments | 200 |
 | Authentication | GET | `/api/v1/auth/me` | The user the bearer token belongs to | 200 |
+| Credentials | GET | `/api/v1/auth/me/credential` | My card, with its holder | 200 |
 | Authentication | POST | `/api/v1/auth/sign-in` | Sign in with an institutional e-mail and password | 200 |
 | Card holders | GET | `/api/v1/card-holders` | List or search the card holders by name | 200 |
 | Card holders | GET | `/api/v1/card-holders/{id}` | One card holder | 200 |
@@ -175,7 +176,7 @@ API with `python scripts/evidence/endpoint_inventory.py <api host>`.
 
 ```bash
 docker compose up -d                  # PostgreSQL, RabbitMQ, mail catcher
-mvn verify                            # 199 tests, 195 run (4 load tests are on request)
+mvn verify                            # 213 tests, 209 run (4 load tests are on request)
 mvn spring-boot:run -Dspring-boot.run.profiles=dev,demo
 mvn test -Dtest=TapLoadTests -Dtarjepafi.load=true     # QAS01 and QAS02 locally, results in target/load-test-results.md
 ```

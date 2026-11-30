@@ -14,12 +14,13 @@ public interface WorkShiftRepository extends JpaRepository<WorkShift, String> {
 
   boolean existsByCardHolderIdAndDate(String cardHolderId, LocalDate date);
 
+  // PostgreSQL cannot infer the type of a date parameter that only appears in "? is null": it needs the cast.
   @Query(
       """
       select w from WorkShift w
       where (:cardHolderId is null or w.cardHolderId = :cardHolderId)
         and (:status is null or w.status = :status)
-        and (:date is null or w.date = :date)
+        and (cast(:date as LocalDate) is null or w.date = :date)
       order by w.entryAt desc
       """)
   List<WorkShift> search(

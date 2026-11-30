@@ -56,6 +56,21 @@ public final class CredentialResources {
       @Schema(example = "[\"BLOCK\",\"DEACTIVATE\",\"REPORT_LOST\"]") List<String> availableActions,
       CardHolderResource holder) {
 
+    /** The card as its owner sees it: no actions, because only an administrator changes it. */
+    public static CredentialResource own(CredentialView view) {
+      CredentialResource card = from(view);
+      return new CredentialResource(
+          card.id(),
+          card.cardUid(),
+          card.cardHolderId(),
+          card.status(),
+          card.issuedAt(),
+          card.statusChangedAt(),
+          card.lastUsedAt(),
+          List.of(),
+          card.holder());
+    }
+
     public static CredentialResource from(CredentialView view) {
       var credential = view.credential();
       return new CredentialResource(

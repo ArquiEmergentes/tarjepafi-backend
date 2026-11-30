@@ -30,7 +30,7 @@ port 4781. Ask me before doing anything the handoff says the backend cannot do.
 | | |
 |---|---|
 | Base URL | `https://tarjepafi-api-pafi7k2.azurewebsites.net/api/v1` (Swagger at `/swagger-ui.html`) |
-| Dev server | `http://localhost:4781` is allowed by CORS. Tell the backend owner the **deployed origin** of the frontend: it has to be added to `CORS_ALLOWED_ORIGINS` before the showcase |
+| Dev server | `http://localhost:4781` and the deployed web app `https://tarje-pafi.netlify.app` are allowed by CORS. A new origin has to be added to `CORS_ALLOWED_ORIGINS` |
 | Cold start | the deployed app is stopped between sessions; the first call can take about a minute, and after a restart the seed needs about 2 more minutes (until `GET /iot/readers/RDR-A-301` answers 200) |
 | Admin | `admin@upc.edu.pe`, password from the backend owner (it is not in the repository) |
 | Teacher | `docente@upc.edu.pe` / `Docente123*` (D0001, the demo teacher) |
@@ -65,7 +65,7 @@ Teacher (TEACHER only; the administrator is refused on these):
 | Edit, justify, confirm | `PUT /class-sessions/{id}/attendance/{studentId}` (reason required), `POST .../justify`, `POST /class-sessions/{id}/confirm-pending` |
 | My own marks and my meetings | `GET /class-sessions/attendance/mine`, `GET /class-sessions/meetings/mine` |
 
-Everyone signed in: `GET /auth/me`, `GET /simulation/clock`, `GET /settings`, `GET /spaces`, `GET /courses`, `GET /class-schedules`, `GET /enrollments`.
+Everyone signed in: `GET /auth/me`, `GET /auth/me/credential` (my card), `GET /simulation/clock`, `GET /settings`, `GET /spaces`, `GET /courses`, `GET /class-schedules`, `GET /enrollments`.
 
 ## 4. Live data: how to make a screen move
 
@@ -90,9 +90,9 @@ offset. Read the current time from `GET /simulation/clock` (not from the browser
 demo needs it. Things that follow a move:
 
 - A class starts, is late or closes according to that time; reservations are forfeited 10 minutes after their start within about a minute.
-- **A jump of more than a few minutes leaves the readers OFFLINE** until they send a heartbeat (the Wokwi reader sends one every minute of
-  its own time, which is slower than real time): a tap in that gap is answered "Lector fuera de servicio". Wait for the reader to be `ACTIVE`
-  again before the next tap, or move the clock in small steps.
+- **Connected readers stay connected** after a move. The Wokwi reader is the exception when it has stopped sending
+  heartbeats for more than 3 intervals of real time: then it goes `OFFLINE` after the move, which is how a lost connection is
+  shown. Readers already `OFFLINE` stay so until they send a heartbeat or an administrator deactivates and activates them.
 
 ## 6. The live demo with Wokwi
 
@@ -126,7 +126,7 @@ by the Wokwi ones for the demo student, teacher, staff and blocked card.
 
 ## 7. What the backend does not do
 
-- **No self-service for students and staff.** Their accounts can sign in and read `GET /auth/me`; there is no route for "my reservations", "my
+- **No self-service for students and staff.** Their accounts can sign in and read `GET /auth/me` and their card (`GET /auth/me/credential`); there is no route for "my reservations", "my
   attendance" or "my shifts" for them (only the teacher has `/class-sessions/mine`). Those screens are Sprint 2 of the web app.
 - **No user management** (create, suspend, change a password): the seven demo accounts are seeded.
 - **No push.** No WebSocket or SSE; polling is the contract. If polling is not enough on a screen, ask: a stream can be added (additive).
@@ -147,6 +147,6 @@ by the Wokwi ones for the demo student, teacher, staff and blocked card.
 
 ## 9. Before the showcase
 
-- Tell the backend owner the deployed origin of the frontend (for CORS) and the date of the showcase.
+- Tell the backend owner the date of the showcase.
 - Agree on a rehearsal: the backend owner resets the data, starts the app and the broker, and you run the seven steps of section 6 together.
 - Keep a plan B at hand: the simulator button (step 7) works without Wokwi.

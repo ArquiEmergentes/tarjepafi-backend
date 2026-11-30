@@ -9,7 +9,7 @@ How to use this file:
 
 ## Current state
 
-- Date: 2026-11-24
+- Date: 2026-11-30
 - **Plan revision 4 (team decision of 2026-11-22): no web app work in this plan.** Another team member rebuilds the
   frontend from this backend and the Wokwi reader. Scope here: backend, firmware, deployment, and the API contract
   as a deliverable (plan D2, D13, D14, section 8). The web app steps of the checklist were replaced by contract steps.
@@ -52,6 +52,10 @@ How to use this file:
 - **Phase 9 is deployed and verified (2026-11-25)**, PR #20: sign-in lock, role matrix test, load tests and the evidence document. Left on purpose: QAS not evaluated, database stays in `us-east-2`, MQTT stays plain.
 
 ## Next step
+
+- Frontend feedback (branch `feature/frontend-feedback`, tests green, **not committed or deployed**): merge it into
+  `develop`, redeploy, reset the demo data (a restart alone does not restore it: the seeders only add missing rows) and
+  verify `GET /work-shifts?date=`, the campus presences of `ch-t0001`, `GET /auth/me/credential` and a clock move.
 
 0. Backend phases 0 to 9 are done. What is left is not code: phase 6 items 6.7 (save the public wokwi.com project and put its URL in `docs/DEPLOYMENT.md` and the firmware README), 6.9 (hand the URL and the tag table to the frontend owner) and its Verify; rotate the `reader-demo` password after the showcase; stop the ACI broker when nobody is using it (`az container stop`); optional: the frontend's origins for `CORS_ALLOWED_ORIGINS`, 9.4 (SSE) only if the frontend owner asks.
 1. Phase 6: reset the demo data and restart the app, run the demo script twice from the saved public wokwi.com project
@@ -357,3 +361,4 @@ How to use this file:
 - 2026-11-25 · `docs/FRONTEND_HANDOFF.md` written for the frontend owner and their agent: reading order, a starting prompt, accounts, screen to route map per role, polling recipes (cursors, 202 PENDING, GENERATING), the simulated clock and its effect on readers, the Wokwi demo with tags and what each step must show, what the backend does not do, and the pre-showcase checklist. The Wokwi URL was handed over privately by the backend owner.
 - 2026-11-25 · Swagger examples (D14 debt closed). Every field of every request and response record has `@Schema(example = ...)` with demo values (261 components in the controllers' resource files), the API description explains how to sign in and authorize, and every route documents a `default` error response with the `Problem` schema (added by an `OpenApiCustomizer` because springdoc rebuilds the schemas from the controllers and drops one defined on the `OpenAPI` bean). `OpenApiDocumentationTests` fails when a field has no example and checks that lists, numbers and booleans have JSON examples of their own type.
 - 2026-11-25 · Swagger examples deployed and verified (image of `develop` at `bc6b2a3`, app restarted, no data reset needed): the deployed `/v3/api-docs` has 64 schemas, an example on all 263 fields that need one, the `Problem` schema with its example, the how-to-authorize description and the `default` error response on all 66 operations.
+- 2026-11-30 · Frontend feedback fixed on `feature/frontend-feedback`: (1) `/work-shifts?date=` answered 500, PostgreSQL could not type the date parameter of `:date is null` (now cast); (2) `VALIDATION_FAILED` with `fields` for unreadable bodies and bad or missing parameters; (3) `GET /auth/me/credential`; (4) the seed had 18 shifts and none of their 30 turnstile taps had an access record: added them with their data records (rep-002 and rep-003 figures updated); (6) `ClockMoveReaderKeeper` keeps connected readers connected across a clock move, except a device silent in real time. `https://tarje-pafi.netlify.app` added to `CORS_ALLOWED_ORIGINS` on the App Service and the preflight verified after a restart. Full suite run once (one failure, in a new test), then the corrected class alone passed.

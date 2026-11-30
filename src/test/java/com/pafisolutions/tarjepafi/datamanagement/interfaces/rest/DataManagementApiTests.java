@@ -77,7 +77,7 @@ class DataManagementApiTests {
 
   @Test
   @Order(1)
-  void weeklyReport_ofTheDemoWeek_hasTheFiguresOfTheOldWebApp() throws Exception {
+  void weeklyReport_ofTheDemoWeek_hasTheFiguresOfTheDemoSeed() throws Exception {
     JsonNode requested =
         postJson(
             "/api/v1/reports/weekly",
@@ -90,10 +90,10 @@ class DataManagementApiTests {
 
     JsonNode report = awaitGenerated(requested.path("id").asString());
 
-    assertThat(report.path("totalRecords").asInt()).isEqualTo(497);
+    assertThat(report.path("totalRecords").asInt()).isEqualTo(527);
     JsonNode summary = report.path("summary");
     assertThat(summary.path("attendanceRate").asDouble()).isEqualTo(77.5);
-    assertThat(summary.path("accessGranted").asInt()).isEqualTo(104);
+    assertThat(summary.path("accessGranted").asInt()).isEqualTo(134);
     assertThat(summary.path("accessDenied").asInt()).isEqualTo(15);
     assertThat(summary.path("peakHour").asString()).isEqualTo("07:00");
     assertThat(summary.path("readersWithIncidents").asInt()).isEqualTo(7);
@@ -115,7 +115,7 @@ class DataManagementApiTests {
     assertThat(days.get(0).path("date").asString()).isEqualTo("2026-10-05");
     assertThat(days.get(0).path("readings").asInt()).isEqualTo(89);
     assertThat(days.get(0).path("attendanceRate").asDouble()).isEqualTo(79.5);
-    assertThat(days.get(0).path("accessGranted").asInt()).isEqualTo(33);
+    assertThat(days.get(0).path("accessGranted").asInt()).isEqualTo(45);
     assertThat(days.get(0).path("accessDenied").asInt()).isEqualTo(4);
     assertThat(days.get(1).path("date").asString()).isEqualTo("2026-10-06");
     assertThat(days.get(1).path("readings").asInt()).isEqualTo(95);
@@ -166,7 +166,7 @@ class DataManagementApiTests {
     assertThat(byStatus.path("ABSENT").asInt()).isEqualTo(5);
     assertThat(byStatus.path("PENDING").asInt()).isEqualTo(18);
     assertThat(dashboard.path("attendance").path("rate").asDouble()).isEqualTo(77.3);
-    assertThat(dashboard.path("access").path("granted").asInt()).isEqualTo(38);
+    assertThat(dashboard.path("access").path("granted").asInt()).isEqualTo(50);
     assertThat(dashboard.path("access").path("denied").asInt()).isEqualTo(6);
     assertThat(dashboard.path("readings").path("today").asInt()).isEqualTo(95);
     assertThat(dashboard.path("readings").path("recent")).hasSize(8);
