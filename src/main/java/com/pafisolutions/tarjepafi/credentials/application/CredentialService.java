@@ -20,6 +20,7 @@ import com.pafisolutions.tarjepafi.spacefacility.application.SpaceCatalog;
 import java.time.LocalDateTime;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Comparator;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
@@ -77,6 +78,28 @@ public class CredentialService {
         .map(credential -> new CredentialView(credential, holdersById.get(credential.getCardHolderId())))
         .filter(view -> needle.isEmpty() || matches(view, needle))
         .toList();
+  }
+
+  /**
+   * The card of a holder as its owner sees it: the active one, or else the one whose status changed last.
+   *
+   * @param holderId null for an account that is not linked to a holder
+   */
+  @Transactional(readOnly = true)
+  public CredentialView ownCard(String holderId) {
+    Optional<Credential> card =
+        holderId == null
+            ? Optional.empty()
+            : credentials.findByCardHolderId(holderId).stream()
+                .max(
+                    Comparator.comparing((Credential c) -> c.getStatus() == CredentialStatus.ACTIVE)
+                        .thenComparing(Credential::getStatusChangedAt)
+                        .thenComparing(Credential::getId));
+    return view(
+        card.orElseThrow(
+            () ->
+                new BusinessRuleException(
+                    Kind.NOT_FOUND, "CREDENTIAL_NOT_FOUND", "This account has no card")));
   }
 
   @Transactional(readOnly = true)
