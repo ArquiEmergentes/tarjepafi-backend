@@ -122,6 +122,35 @@ The broker is stateless on purpose (no volume): a restart loses queued messages 
 
 Start order: broker, then backend. With the broker stopped the backend's health is `DOWN` (it checks RabbitMQ).
 
+## Reset the demo data
+
+`scripts/demo/demo_data.py` keeps a clean copy of the database and puts it back in about 15 seconds. It replaces the
+full reload through the seeders (about 15 minutes with the app stopped). A restart alone restores nothing.
+
+It needs, on the same computer: Docker Desktop running, Python 3.11 or later, `~/.tarjepafi-neon.env` and
+`~/.tarjepafi-secrets.env`. The application can stay running and `az` is not used.
+
+**Before a presentation** (from the repository root):
+
+1. If the environment is stopped, start the broker and then the backend (see "Start, stop, cost"; `az login` first if the
+   session expired, or use the Azure portal). Do it at least 15 minutes ahead.
+2. `python -I scripts/demo/demo_data.py check` must end with `Ready to restore.`
+3. Turn the Wokwi reader off, so no pending tap reaches the clean data.
+4. Double click `scripts/demo/restore-demo.cmd`, or run `python -I scripts/demo/demo_data.py restore`, and answer `yes`.
+5. Wait for `Done in ... s`, reload the web page and turn the Wokwi reader on.
+
+What a restore does: moves the simulated clock to the time of the copy, replaces every table except the Flyway history
+in one transaction (if it fails, nothing changes), compares the row counts and sets the clock again. Signed-in users
+stay signed in. Whatever was recorded after the copy is lost.
+
+**The clean copy** is in `~/.tarjepafi-demo/` on the computer that saved it (it holds password hashes: never commit it).
+The first one was saved on 2026-11-30 from a freshly seeded database, clock `2026-10-07T09:50:00`. Save a new one with
+`python -I scripts/demo/demo_data.py snapshot --force` (the previous one is kept as `*.previous`) only while the data is
+clean, and always after:
+
+- a new Flyway migration: the restore refuses the old copy;
+- a change of the seed (`db.json` or a seeder): this is **not** detected. Reload the database through the seeders first.
+
 ## Teardown (after the showcase)
 
 1. `az group delete -n rg-tarjepafi-demo --yes --no-wait` removes every Azure resource at once. Confirm with
