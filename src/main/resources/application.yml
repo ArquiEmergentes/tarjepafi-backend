@@ -7,6 +7,14 @@ spring:
     url: ${DB_URL:jdbc:postgresql://localhost:5433/tarjepafi}
     username: ${DB_USERNAME:tarjepafi}
     password: ${DB_PASSWORD:tarjepafi}
+    hikari:
+      # Sized for a serverless PostgreSQL (Neon free plan): few connections, idle ones retire before the server drops
+      # them, and a connect may have to wait for a suspended compute to wake up.
+      maximum-pool-size: ${DB_POOL_SIZE:10}
+      minimum-idle: ${DB_POOL_MIN_IDLE:0}
+      idle-timeout: ${DB_POOL_IDLE_TIMEOUT_MS:60000}
+      max-lifetime: ${DB_POOL_MAX_LIFETIME_MS:300000}
+      connection-timeout: ${DB_POOL_CONNECTION_TIMEOUT_MS:30000}
   jpa:
     open-in-view: false
     hibernate:
@@ -19,9 +27,23 @@ spring:
     username: ${RABBITMQ_USERNAME:tarjepafi}
     password: ${RABBITMQ_PASSWORD:tarjepafi}
     virtual-host: ${RABBITMQ_VHOST:/}
+    listener:
+      simple:
+        # A message that fails (malformed payload, database down) is tried 3 times and then dead-lettered
+        # to the <queue>.dlq of the queue it came from (queues declare tarjepafi.dlx, see Topology).
+        default-requeue-rejected: false
+        # Consumers fetch a few messages at a time so several of them share the load (see tarjepafi.amqp.concurrency.*).
+        prefetch: 10
+        retry:
+          enabled: true
+          max-attempts: 3
+          initial-interval: 500ms
+          multiplier: 2
 
 server:
   port: ${PORT:8080}
+  # Behind the App Service front end the caller's address is in X-Forwarded-For (the sign-in throttle uses it).
+  forward-headers-strategy: framework
 
 management:
   endpoints:
@@ -38,7 +60,7 @@ tarjepafi:
     zone: America/Lima
     mode: ${CLOCK_MODE:system}
   cors:
-    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:4200}
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:4781,http://localhost:4200}
   security:
     jwt:
       # At least 32 bytes. No default outside the dev profile: a deployment must set JWT_SECRET.
@@ -70,6 +92,11 @@ spring:
       on-profile: demo
 
 tarjepafi:
+  credentials:
+    enrollment-verification:
+      # The daily job would deactivate the cards of students with a pending enrollment as soon as it fires while the
+      # demo clock is past the deadline (2026-10-03). In the demo it is run by hand (POST /credentials/enrollment-verification).
+      enabled: false
   clock:
     mode: simulated
     initial: 2026-10-07T09:50:00
